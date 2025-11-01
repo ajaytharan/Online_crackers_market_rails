@@ -1,0 +1,64 @@
+
+<h1 class="text-center my-5 fw-bold" style="color:#003466">DELIVERED ORDERS</h1>
+
+<% unless @delivered_orders.empty? %>
+
+  <div class="container">
+    <table class="table table-hover table-secondary border-light" id="datatable">
+      <thead>
+        <tr>
+          <th>Customer Name</th>
+          <th>Phone</th>
+          <th>Over all price</th>
+          <th>Final proce</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      
+      <tbody>
+        <% @delivered_orders.each do |delivered_order| %>
+              <tr>
+
+                <td class="p-2"><%= delivered_order.customer_name %></td>
+                <td class="p-2"><%= delivered_order.customer_phone %></td>
+                <td class="p-2"><%= delivered_order.over_all_price %></td>
+                <td class="p-2"><%= delivered_order.final_price %></td>
+
+                  <td>
+                    <span class="mx-3" data-bs-toggle="modal" data-bs-target="#viewdelivered_orderModal-<%= delivered_order.id %>" title="View">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-eye-fill" viewBox="0 0 16 16">
+                        <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"/>
+                        <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"/>
+                      </svg>
+                    </span>
+                    <span data-bs-toggle="modal" data-bs-target="#deletedelivered_orderModal-<%= delivered_order.id %>" title="Delete">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" fill="currentColor" class="bi bi-trash3-fill text-danger" viewBox="0 0 16 16">
+                          <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06m6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528M8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5"/>
+                        </svg>
+                  </span>
+                </td>
+
+              </tr>
+
+              <%= render 'admin/delivered_orders/delete', delivered_order: delivered_order %>
+              <%= render 'admin/delivered_orders/show', delivered_order: delivered_order %>
+
+        <% end %>
+      </tbody>
+    </table>
+
+
+<% else %>
+  
+  <div class="container py-5 h-50">
+      <div class="row d-flex justify-content-center align-items-center h-100 ">
+        <div class="col-12 col-md-8 col-lg-6 col-xl-7">
+              <div class="text-dark text-center mt-5">
+                <%= image_tag "55024593_9264822.jpg", class: "w-50" %>
+                <h1 class="text-secondary">Delivered Orders not found</h1>
+              </div>
+        </div>
+      </div>
+    </div>
+<% end %>
+

@@ -1,0 +1,71 @@
+
+<h1 class="text-center my-5 fw-bold text-uppercase custom-color-blue">
+	Place Order 
+</h1>
+
+<div class="m-5 text-center ">
+
+  <div class="row">
+    <div class="col-8 ">
+
+		  <%= form_with model: @order, url: orders_path, method: :post, local: true do |f| %>
+        <div class="">
+          <div class="card shadow-2-strong border-2 border-warning" style="border-radius: 1rem;">
+            <div class="card-body p-5">
+
+              <h3 class="mb-5">Customer Details</h3>
+
+              <div class="row mb-3">
+						    <%= f.label :customer_name, class:"col-sm-2 fs-5 col-form-label" %>
+						    <div class="col-sm-8">
+						      <%= f.text_field :customer_name, autofocus: true, autocomplete: "customer_name", class:"form-control form-control-lg", required: true  %>
+						    </div>
+						  </div>
+
+              <div class="row mb-3">
+                <%= f.label :address, class:"col-sm-2 fs-5 col-form-label" %>
+                <div class="col-sm-8">
+                  <%= f.text_area :address, autocomplete: "address", class:"form-control form-control-lg", required: true  %>
+                </div>
+              </div>
+
+              <div class="row mb-3">
+                <%= f.label :state, class:"col-sm-2 fs-5 col-form-label" %>
+                <div class="col-sm-8">
+                  <%= f.text_field :state, autocomplete: "state", class:"form-control form-control-lg", required: true  %>
+                </div>
+              </div>
+
+              <div class="row mb-3">
+                <%= f.label :pin_code, class:"col-sm-2 fs-5 col-form-label" %>
+                <div class="col-sm-8">
+                  <%= f.text_field :pin_code, autocomplete: "pin_code", class:"form-control form-control-lg", required: true  %>
+                </div>
+              </div>
+
+              <div class="row mb-3">
+                <%= f.label :phone, class:"col-sm-2 fs-5 col-form-label" %>
+                <div class="col-sm-8">
+                  <%= f.text_field :phone, autocomplete: "phone", class:"form-control form-control-lg", required: true  %>
+                </div>
+              </div>
+
+              <%= f.submit "submi and confirm order", class:"btn btn-warning btn-lg btn-block" %>
+
+            </div>
+          </div>
+        </div>
+		  <% end %>
+
+    </div>
+
+    <div class="col-4 ">
+      <ul class="text-center">
+	  	<ol class="fw-bold fs-3 ">Over all Total : <%= @over_all_price %> </ol>
+			<ol class="fw-bold fs-3 text-danger">Discount : <%= @discount %>%</ol>
+			<ol class="fw-bold fs-3 custom-color-blue">Final Total : <%= @final_price %> </ol>
+		</ul>
+    </div>
+  </div>
+
+</div> 

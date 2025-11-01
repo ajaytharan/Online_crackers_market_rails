@@ -1,0 +1,30 @@
+<%= form_with(model: category, url: admin_categories_path, local: true, class:'needs-validation" novalidate') do |form| %>
+
+  <!-- any? -->
+  <% if category.errors.any?  %>
+    <div id="error_explanation">
+      <h2><%= pluralize(category.errors.count, "error") %> prohibited this category from being saved:</h2>
+
+      <ul>
+        <% category.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :name, class: 'fw-bold' %>
+    <%= form.text_field :name, class:'form-control', required: true %>
+  </div>
+
+  <div class="field">
+    <%= form.label :image, class: 'fw-bold' %>
+    <%= form.file_field :image, class:'form-control'%>
+  </div>
+
+  <div class="actions my-3">
+    <%= form.submit 'create', class:'btn btn-warning' %>
+  </div>
+<% end %>
+

@@ -1,0 +1,48 @@
+
+
+<div class=" order-container border border-secondary rounded-5 mx-auto w-50 p-5">
+    <div class="row order-details mb-3">
+        <div class="col-md-12">
+          <p><strong>Name :</strong> <%= @order.customer_name %></p>
+          <p><strong>Address :</strong> <%= @order.customer_address %></p>
+          <p><strong>Phone :</strong> <%= @order.customer_phone %></p>
+          <p><strong>Order Status :</strong> placed </p>
+        </div>
+    </div>
+
+    <div class="row order-summary mb-3">
+        <div class="col-md-12">
+          <table class="table table-bordered w-100">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                </tr>
+            </thead>
+            <tbody>
+              <% @order.product_details.each do |item| %>
+                <tr>
+                  <% product = Product.find_by(id: item['product_id']) %>
+                  <% if product %>
+                    <td><%= product.name %></td>
+                    <td><%= product.price %></td>
+                    <td><%= item['quantity'] %></td>
+                    <td><%= item['quantity'] * product.price %></td>
+                  <% end %>  
+                </tr>
+              <% end %>  
+            </tbody>
+        </table>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-12 text-end">
+            <p><strong>Overall Total :</strong> Rs. <%= @order.over_all_price %></p>
+            <p><strong>Discount :</strong> <%= @order.discount %>%</p>
+            <p><strong>Final Total :</strong> Rs. <%= @order.final_price %></p>
+        </div>
+    </div>
+</div>

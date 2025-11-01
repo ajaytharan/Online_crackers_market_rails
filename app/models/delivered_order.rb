@@ -1,0 +1,2 @@
+class DeliveredOrder < ApplicationRecord
+end

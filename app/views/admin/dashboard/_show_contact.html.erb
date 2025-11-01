@@ -1,0 +1,22 @@
+
+<div class="modal fade " id="viewContactModal-<%= contact.id %>" tabindex="-1" aria-labelledby="viewContactModalLabel-<%= contact.id %>" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-warning">
+        <h5 class="modal-title" id="viewModalLabel-<%= contact.id %>">View Contact</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+
+        <p><strong>Name :</strong> <%= contact.name %></p>
+        <p><strong>Email :</strong> <%= contact.email %></p>
+        <p><strong>Phone :</strong> <%= contact.phone %></p>
+        <p><strong>Message :</strong> <%= contact.message %></p>
+
+	     	<div class="modal-footer">
+        	<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      	</div>
+    	</div>
+  	</div>
+	</div>
+</div>

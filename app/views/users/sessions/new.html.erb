@@ -1,0 +1,54 @@
+<section class="vh-100" style="background-color: #003466;">
+
+  <%= form_for(resource, as: resource_name, url: session_path(resource_name)) do |f| %>
+    <div class="container py-5 h-100">
+      <div class="row d-flex justify-content-center align-items-center h-100">
+        <div class="col-12 col-md-8 col-lg-6 col-xl-5">
+          <div class="card shadow-2-strong" style="border-radius: 1rem;">
+            <div class="card-body p-5 text-center">
+
+              <h3 class="mb-5"><%= resource.role == 'admin' ? 'Admin SignIn' : 'SignIn' %></h3>
+
+              <div data-mdb-input-init class="form-outline mb-4">
+                <%= f.label :email, class:"form-label" %><br/>
+                <%= f.email_field :email, autofocus: true, autocomplete: "email", class:"form-control form-control-lg" %>
+              </div>
+
+              <div data-mdb-input-init class="form-outline mb-4">
+                <%= f.label :password, class:"form-label" %>
+                <% if @minimum_password_length %>
+                <em>(<%= @minimum_password_length %> characters minimum)</em>
+                <% end %><br />
+                <%= f.password_field :password, autocomplete: "new-password", class:"form-control form-control-lg" %>
+              </div>
+
+               <% if resource.role == 'admin' %>
+                <%= f.hidden_field :role, value: 'admin' %>
+                <div data-mdb-input-init class="form-outline mb-4">
+                  <%= f.label :secret_code, class:"form-label" %><br />
+                  <%= f.password_field :secret_code, class:"form-control form-control-lg" %>
+                </div>
+              <% end %>
+
+              <!-- Checkbox -->
+              <% if devise_mapping.rememberable? %>
+                <div class="form-check d-flex justify-content-start mb-4">
+                  <%= f.check_box :remember_me, class:"form-check-input", id:"form1Example3"%>
+                  <%= f.label :remember_me, class:"form-check-label mx-1", for:"form1Example3"%>
+                </div>
+              <% end %>
+
+              <%= f.submit "Sign in", class:"btn btn-warning btn-lg btn-block" %>
+
+              <hr class="my-2">
+              <p><%= render "users/shared/links" %></p>
+
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+
+</section>

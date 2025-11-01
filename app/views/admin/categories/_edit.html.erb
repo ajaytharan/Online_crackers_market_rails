@@ -1,0 +1,28 @@
+
+
+<div class="modal fade modal-md" id="editCategoryModal-<%= category.id %>" tabindex="-1" aria-labelledby="editCategoryModalLabel-<%= category.id %>" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-warning">
+        <h5 class="modal-title" id="viewModalLabel-<%= category.id %>">Edit Category</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+				<%= form_with(model: category, url: admin_category_path(category), method: :patch, local: true) do |form| %>
+				  <div class="mb-3">
+				    <%= form.label :name, class: 'fw-bold' %>
+				    <%= form.text_field :name, class: 'form-control' , required: true %>
+				    <%= form.file_field :image, class: 'form-control' %>
+				  </div>
+
+				  <div class="mb-3">
+				    <%= form.submit 'Update', class: 'btn btn-warning' %>
+				  </div>
+				<% end %>      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+

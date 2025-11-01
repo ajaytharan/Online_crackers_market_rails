@@ -1,0 +1,44 @@
+
+
+<div class="modal fade modal-lg" id="viewdelivered_orderModal-<%= delivered_order.id %>" tabindex="-1" aria-labelledby="viewdelivered_orderModalLabel-<%= delivered_order.id %>" aria-hidden="true">
+  <div class="modal-dialog ">
+    <div class="modal-content">
+      <div class="modal-header bg-warning">
+        <h5 class="modal-title" id="viewModalLabel-<%= delivered_order.id %>">View Delivered Order</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Name :</strong> <%= delivered_order.customer_name %></p>
+        <p><strong>Name :</strong> <%= delivered_order.customer_address %></p>
+        <p><strong>Price :</strong> <%= delivered_order.customer_phone %></p>
+        <p><strong>Over all price :</strong> <%= delivered_order.over_all_price %></p>
+        <p><strong>Discount :</strong> <%= delivered_order.discount %></p>
+        <p><strong>Final price :</strong> <%= delivered_order.final_price %></p>
+
+        <h4>products: </h4>
+        <div class="col-md-12 mb-3">
+          <div class="row fw-bold border">
+            <div class="col-3">Name</div>
+            <div class="col-2">Price</div>
+            <div class="col-2">Quantity</div>
+            <div class="col-2">total</div>
+          </div>
+          <% delivered_order.product_details.each do |item| %>
+            <div class="row border-bottom">
+              <% product = Product.find_by(id: item['product_id']) %>
+              <div class="col-3"><%= product.name %></div>
+              <div class="col-2"><%= product.price %></div>
+              <div class="col-2"><%= item['quantity'] %></div>
+              <div class="col-2"><%= item['quantity'] * product.price%></div>
+            </div>
+          <% end %>
+
+        </div>
+        
+        <p><strong>Delivered Date :</strong> <%= delivered_order.created_at.strftime("%B %d %Y, %l:%M%P") %></p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

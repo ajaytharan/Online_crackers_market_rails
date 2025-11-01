@@ -1,0 +1,56 @@
+
+<h1 class="text-center my-5 fw-bold text-uppercase custom-color-blue">
+	Contact Us 
+</h1>
+
+<div class="m-5 text-center ">
+
+  <div class="d-flex justify-content-center">
+    <div class="col-8  ">
+
+		  <%= form_with(model: @contact, url: create_contact_path, method: :post, local: true) do |f| %>
+        <div class="">
+          <div class="card shadow-2-strong border-2 " style="border-radius: 3rem; border-color: #003466;">
+            <div class="card-body p-5">
+
+              <h3 class="mb-5">Customer Details</h3>
+
+              <div class="row mb-3">
+						    <%= f.label :name, class:"col-sm-2 fs-5 col-form-label" %>
+						    <div class="col-sm-8">
+						      <%= f.text_field :name, autofocus: true, autocomplete: "name", class:"form-control form-control-lg", required: true %>
+						    </div>
+						  </div>
+
+              <div class="row mb-3">
+                <%= f.label :email, class:"col-sm-2 fs-5 col-form-label" %>
+                <div class="col-sm-8">
+                  <%= f.text_field :email, autocomplete: "email", class:"form-control form-control-lg", required: true %>
+                </div>
+              </div>
+
+              <div class="row mb-3">
+                <%= f.label :phone, class:"col-sm-2 fs-5 col-form-label" %>
+                <div class="col-sm-8">
+                  <%= f.text_field :phone, autocomplete: "phone", class:"form-control form-control-lg", required: true %>
+                </div>
+              </div>
+
+              <div class="row mb-3">
+                <%= f.label :message, class:"col-sm-2 fs-5 col-form-label" %>
+                <div class="col-sm-8">
+                  <%= f.text_area :message, class:"form-control form-control-lg", required: true %>
+                </div>
+              </div>
+
+              <%= f.submit "Send", class:"btn btn-warning px-5 fw-bold btn-lg custom-color-blue" %>
+            </div>
+          </div>
+        </div>
+		  <% end %>
+
+    </div>
+
+  </div>
+
+</div> 

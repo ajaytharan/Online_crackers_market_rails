@@ -1,0 +1,34 @@
+@import "bootstrap";
+
+.custom-btn {
+  color: #003466;
+  background-color: #ff583300;
+  border-color: #003466;
+}
+
+.quick-order {
+  color: white;
+  background-color: #003466;
+  border-color: #003466;
+}
+
+.custom-color-blue{
+  color: #003466;
+}
+
+#footer{
+  background-color: #ffc107;
+}
+
+
+/*hover*/
+.custom-btn:hover {
+  color: white;
+  background-color: #003466;
+  border-color: #003466;
+}
+.quick-order:hover {
+  color: white;
+  background-color: #084d8e;
+  border-color: #003466;
+}

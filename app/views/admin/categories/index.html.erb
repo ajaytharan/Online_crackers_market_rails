@@ -1,0 +1,89 @@
+
+<h1 class="text-center my-5 fw-bold" style="color:#003466">CATEGORIES</h1>
+
+<% unless @categories.empty? %>
+
+	<div class="container">
+	  <table class="table table-hover table-secondary border-light" id="datatable">
+	    <thead>
+	      <tr>
+	        <th>Category</th>
+	        <th>Actions</th>
+	      </tr>
+	    </thead>
+	    
+	    <tbody>
+		  	<p class="d-flex justify-content-end">
+				  <button class="btn btn-warning" data-bs-toggle="modal" data-bs-target="#newCategoryModal">
+				    New Category
+				  </button>
+				</p>
+				<%= render 'admin/categories/new', category: Category.new %>
+
+	  		<% @categories.each do |category| %>
+	        <tr>
+
+	          <td class="p-3 text-uppercase"><%= link_to category.name, admin_category_products_path(category), class:'fw-bold fs-5', style:'text-decoration: none; color: #003466;' %></td>
+	          <td>
+        	    <span class="mx-2" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-title="Tooltip on top" title="Products">
+        	    	<%= link_to admin_category_products_path(category) do %>
+		            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-grid text-dark" viewBox="0 0 16 16">
+								  <path d="M1 2.5A1.5 1.5 0 0 1 2.5 1h3A1.5 1.5 0 0 1 7 2.5v3A1.5 1.5 0 0 1 5.5 7h-3A1.5 1.5 0 0 1 1 5.5zM2.5 2a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5zm6.5.5A1.5 1.5 0 0 1 10.5 1h3A1.5 1.5 0 0 1 15 2.5v3A1.5 1.5 0 0 1 13.5 7h-3A1.5 1.5 0 0 1 9 5.5zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5zM1 10.5A1.5 1.5 0 0 1 2.5 9h3A1.5 1.5 0 0 1 7 10.5v3A1.5 1.5 0 0 1 5.5 15h-3A1.5 1.5 0 0 1 1 13.5zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5zm6.5.5A1.5 1.5 0 0 1 10.5 9h3a1.5 1.5 0 0 1 1.5 1.5v3a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 13.5zm1.5-.5a.5.5 0 0 0-.5.5v3a.5.5 0 0 0 .5.5h3a.5.5 0 0 0 .5-.5v-3a.5.5 0 0 0-.5-.5z"/>
+								</svg>
+								<% end %>
+	            </span>
+
+            	<span class="mx-3" data-bs-toggle="modal" data-bs-target="#viewCategoryModal-<%= category.id %>" title="View">
+								<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-eye-fill" viewBox="0 0 16 16">
+								  <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"/>
+								  <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"/>
+								</svg>
+							</span>
+
+	          	<span class="mx-3" data-bs-toggle="modal" data-bs-target="#editCategoryModal-<%= category.id %>" title="Edit">
+									<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16">
+									  <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
+									  <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
+									</svg>
+	            </span>
+
+	            <span data-bs-toggle="modal" data-bs-target="#deleteCategoryModal-<%= category.id %> " title="Delete">
+									<svg xmlns="http://www.w3.org/2000/svg" width="23" height="23" fill="currentColor" class="bi bi-trash3-fill text-danger" viewBox="0 0 16 16">
+									  <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06m6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528M8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5"/>
+									</svg>
+	            </span>
+	        	</td>
+	        </tr>
+							<%= render 'admin/categories/delete', category: category %>
+							<%= render 'admin/categories/show', category: category %>
+							<%= render 'admin/categories/edit', category: category %>
+	      <% end %>
+	    </tbody>
+	  </table>
+
+
+<% else %>
+	
+	<div class="container py-5 h-100">
+      <div class="row d-flex justify-content-center align-items-center h-100 ">
+        <div class="col-12 col-md-8 col-lg-6 col-xl-7">
+	      	<p class="text-center">
+					  <button class="btn btn-warning px-5 fw-bold" data-bs-toggle="modal" data-bs-target="#newCategoryModal">
+					    New Category
+					  </button>
+					</p>
+					<%= render 'admin/categories/new', category: Category.new %>
+              <div class="text-dark text-center mt-5">
+                <%= image_tag "55024593_9264822.jpg", class: "w-50" %>
+                <h1 class="text-secondary">Category not found</h1>
+              </div>
+        </div>
+      </div>
+    </div>
+<% end %>
+
+
+
+
+
+

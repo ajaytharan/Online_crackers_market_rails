@@ -1,0 +1,28 @@
+
+<div class="modal fade " id="editDiscountModal" tabindex="-1" aria-labelledby="editDiscountModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-warning">
+        <h5 class="modal-title" id="viewModalLabel">Edit Discount</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+
+        <%= form_with url: admin_update_discount_path, method: :post, local: true do |form| %>
+          <div class="mb-3">
+            <%= form.label :discount, 'Discount (don\'t put percentage)' %>
+            <%= form.number_field :discount, value: @discount, class: 'form-control w-25', min: 0, max: 100, required: true  %>
+          </div>
+
+          <div class="mb-3">
+            <%= form.submit 'Update Discount', class: 'btn btn-warning' %>
+          </div>
+        <% end %>
+
+	     	<div class="modal-footer">
+        	<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      	</div>
+    	</div>
+  	</div>
+	</div>
+</div>

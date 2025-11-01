@@ -1,0 +1,43 @@
+<%= form_for([@category, @product], url: admin_category_products_path(@category), local: true) do |form| %>
+
+  <!-- any? -->
+  <% if product.errors.any?  %>
+    <div id="error_explanation">
+      <h2><%= pluralize(category.errors.count, "error") %> prohibited this category from being saved:</h2>
+
+      <ul>
+        <% product.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field mb-4">
+    <%= form.label :name, class:'fw-bold'%>
+    <%= form.text_field :name, class: 'form-control', required: true  %>
+  </div>
+
+   <div class="field mb-4">
+    <%= form.label :price, class:'fw-bold' %>
+    <%= form.text_field :price, class: 'form-control', class: 'form-control', required: true  %>
+  </div>
+
+   <div class="field mb-4">
+    <%= form.label :stock, class:'fw-bold' %>
+    <%= form.text_field :stock, class: 'form-control', required: true  %>
+  </div>
+
+   <div class="field mb-4">
+    <%= form.label :image, class:'fw-bold' %>
+    <%= form.file_field :image, class: 'form-control' %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.hidden_field :category_id %>
+  </div>
+
+  <div class="actions mb-2">
+    <%= form.submit "Create", class: 'btn btn-warning' %>
+  </div>
+<% end %>

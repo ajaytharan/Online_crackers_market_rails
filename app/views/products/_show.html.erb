@@ -1,0 +1,25 @@
+
+
+<div class="modal fade modal-md" id="viewModal-<%= product.id %>" tabindex="-1" aria-labelledby="viewModalLabel-<%= product.id %>" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header bg-warning">
+        <h5 class="modal-title" id="viewModalLabel-<%= product.id %>">View Product</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <% if product.image.attached? %>
+          <%= image_tag product.image, class: 'rounded-4 mb-3 w-100' %>
+        <% else %>
+          <%= image_tag "default-image.jpg", class:"rounded-4 mb-3 w-100" %>
+        <% end %>
+        <p class="fs-4 text-center fw-bold"><%= product.name %></p>
+        <p class="fs-4 text-center text-danger fw-bold">Rs. <%= product.price %></p>
+        <p class="fs-5 text-center fw-bold"><strong>Stock :</strong> <%= product.stock %></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>

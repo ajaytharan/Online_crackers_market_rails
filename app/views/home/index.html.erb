@@ -1,0 +1,153 @@
+<%= stylesheet_link_tag 'home', media: 'all' %>
+
+<!-- Masthead-->
+  <header class="masthead">
+    <div class="container px-4 px-lg-5 h-100">
+      <div class="row gx-4 gx-lg-5 h-100 justify-content-center text-center">
+        <div class="col-lg-8 align-self-end">
+          <h1 class="text-white font-weight-bold">Welcome to the Sony Crackers Market</h1>
+          <hr class="divider" />
+        </div>
+        <div class="col-lg-8 align-self-baseline">
+          <p class="text-white-75 mb-5">If you are interested to buy crackers online,Sony Crackers shope –Sivakasi Crackers Wholesale Dealers is the right platform. As we are the leading crackers wholesale manufacturers in Sivakasi, we deliver crackers directly from Sivakasi at affordable price.</p>
+          <%= link_to "Order now", categories_path, class: 'btn btn-outline-warning border border-warning btn-xl fw-semibold fs-5' %>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- About-->
+  <section class="page-section bg-warning" id="about">
+      <div class="container px-4 px-lg-5">
+          <div class="row gx-4 gx-lg-5 justify-content-center">
+              <div class="col-lg-8 text-center">
+                  <h2 class="text-dark mt-0"><%= @discount %>% DISCOUNT ON ALL PRODUCTS</h2>
+                  <hr class="divider divider-light" />
+                  <p class="text-dark-75 mb-4 text-lowercase">We sell exclusive Sony fireworks products to our valuable customers in all working days with reasonable rates.SUPERIOR QUALITY PRODUCTS, SOUND INFRASTRUCTURE, REASONABLE RATE, 100% CUSTOMER SATISFACTION.
+                  </p>
+                  <%= link_to "See Categories", categories_path, class: 'btn btn-dark btn-xl w-semibold fs-6' %>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <!-- Services-->
+  <section class="page-section" id="services">
+      <div class="container px-4 px-lg-5">
+          <h2 class="text-center mt-0">At Your Service</h2>
+          <hr class="divider" />
+          <div class="row gx-5 gx-lg-5">
+              <div class="col-lg-4 col-md-6 text-center">
+                  <div class="mt-5">
+                      <div class="mb-2 bg-warning p-2 rounded-5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-truck p-1  rounded-3" viewBox="0 0 16 16">
+                          <path d="M0 3.5A1.5 1.5 0 0 1 1.5 2h9A1.5 1.5 0 0 1 12 3.5V5h1.02a1.5 1.5 0 0 1 1.17.563l1.481 1.85a1.5 1.5 0 0 1 .329.938V10.5a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 1 1-4 0H5a2 2 0 1 1-3.998-.085A1.5 1.5 0 0 1 0 10.5zm1.294 7.456A2 2 0 0 1 4.732 11h5.536a2 2 0 0 1 .732-.732V3.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .294.456M12 10a2 2 0 0 1 1.732 1h.768a.5.5 0 0 0 .5-.5V8.35a.5.5 0 0 0-.11-.312l-1.48-1.85A.5.5 0 0 0 13.02 6H12zm-9 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2"/>
+                        </svg>
+                      </div>
+                      <h3 class="h4 mb-2">Quick Delivery</h3>
+                      <p class="text-muted mb-0">Free transport office delivery available to All over India Pick your Orders from nearest Transport Office.</p>
+                  </div>
+              </div>
+              <div class="col-lg-4 col-md-6 text-center">
+                  <div class="mt-5">
+                      <div class="mb-2 bg-warning p-2 rounded-5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-clock-history" viewBox="0 0 16 16">
+                          <path d="M8.515 1.019A7 7 0 0 0 8 1V0a8 8 0 0 1 .589.022zm2.004.45a7 7 0 0 0-.985-.299l.219-.976q.576.129 1.126.342zm1.37.71a7 7 0 0 0-.439-.27l.493-.87a8 8 0 0 1 .979.654l-.615.789a7 7 0 0 0-.418-.302zm1.834 1.79a7 7 0 0 0-.653-.796l.724-.69q.406.429.747.91zm.744 1.352a7 7 0 0 0-.214-.468l.893-.45a8 8 0 0 1 .45 1.088l-.95.313a7 7 0 0 0-.179-.483m.53 2.507a7 7 0 0 0-.1-1.025l.985-.17q.1.58.116 1.17zm-.131 1.538q.05-.254.081-.51l.993.123a8 8 0 0 1-.23 1.155l-.964-.267q.069-.247.12-.501m-.952 2.379q.276-.436.486-.908l.914.405q-.24.54-.555 1.038zm-.964 1.205q.183-.183.35-.378l.758.653a8 8 0 0 1-.401.432z"/>
+                          <path d="M8 1a7 7 0 1 0 4.95 11.95l.707.707A8.001 8.001 0 1 1 8 0z"/>
+                          <path d="M7.5 3a.5.5 0 0 1 .5.5v5.21l3.248 1.856a.5.5 0 0 1-.496.868l-3.5-2A.5.5 0 0 1 7 9V3.5a.5.5 0 0 1 .5-.5"/>
+                        </svg>
+                      </div>
+                      <h3 class="h4 mb-2">24/7 HELP CENTER</h3>
+                      <p class="text-muted mb-0">The Contact Center Survival Guide.</p>
+                  </div>
+              </div>
+              <div class="col-lg-4 col-md-6 text-center">
+                  <div class="mt-5">
+                      <div class="mb-2 bg-warning p-2 rounded-5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-cash-coin" viewBox="0 0 16 16">
+                          <path fill-rule="evenodd" d="M11 15a4 4 0 1 0 0-8 4 4 0 0 0 0 8m5-4a5 5 0 1 1-10 0 5 5 0 0 1 10 0"/>
+                          <path d="M9.438 11.944c.047.596.518 1.06 1.363 1.116v.44h.375v-.443c.875-.061 1.386-.529 1.386-1.207 0-.618-.39-.936-1.09-1.1l-.296-.07v-1.2c.376.043.614.248.671.532h.658c-.047-.575-.54-1.024-1.329-1.073V8.5h-.375v.45c-.747.073-1.255.522-1.255 1.158 0 .562.378.92 1.007 1.066l.248.061v1.272c-.384-.058-.639-.27-.696-.563h-.668zm1.36-1.354c-.369-.085-.569-.26-.569-.522 0-.294.216-.514.572-.578v1.1zm.432.746c.449.104.655.272.655.569 0 .339-.257.571-.709.614v-1.195z"/>
+                          <path d="M1 0a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h4.083q.088-.517.258-1H3a2 2 0 0 0-2-2V3a2 2 0 0 0 2-2h10a2 2 0 0 0 2 2v3.528c.38.34.717.728 1 1.154V1a1 1 0 0 0-1-1z"/>
+                          <path d="M9.998 5.083 10 5a2 2 0 1 0-3.132 1.65 6 6 0 0 1 3.13-1.567"/>
+                        </svg>
+                      </div>
+                      <h3 class="h4 mb-2">PRICE ASSURANCE</h3>
+                      <p class="text-muted mb-0">Premium Quality at Affordable Prices</p>
+                  </div>
+              </div>
+          </div>
+      </div>
+  </section>
+
+  <!-- Portfolio-->
+  <div id="portfolio">
+      <div class="container-fluid p-0 mb-2">
+          <div class="row g-2 m-2">
+              <div class="col-lg-4 col-sm-6">
+                  <a class="portfolio-box" href="" >
+                     <%= image_tag 'portfolio/thumbnails/11.jpg', alt: '...', class:'img-fluid' %>
+
+                      <div class="portfolio-box-caption">
+                          <div class="project-category text-white-100">Category</div>
+                          <div class="project-name text-dark fw-bold">SPARKLERS</div>
+                      </div>
+                  </a>
+              </div>
+              <div class="col-lg-4 col-sm-6">
+                  <a class="portfolio-box" href="" >
+                     <%= image_tag 'portfolio/thumbnails/12.jpg', alt: '...', class:'img-fluid' %>
+
+                      <div class="portfolio-box-caption">
+                          <div class="project-category text-white-100">Category</div>
+                          <div class="project-name text-dark fw-bold">CHAKKAR</div>
+                      </div>
+                  </a>
+              </div>
+              <div class="col-lg-4 col-sm-6">
+                  <a class="portfolio-box" href="" >
+                     <%= image_tag 'portfolio/thumbnails/13.jpg', alt: '...', class:'img-fluid' %>
+                      <div class="portfolio-box-caption">
+                          <div class="project-category text-white-100">Category</div>
+                          <div class="project-name text-dark fw-bold">ROCKET</div>
+                      </div>
+                  </a>
+              </div>
+              <div class="col-lg-4 col-sm-6">
+                  <a class="portfolio-box" href="" >
+                  <%= image_tag 'portfolio/thumbnails/14.jpg', alt: '...', class:'img-fluid' %>
+
+                      <div class="portfolio-box-caption">
+                          <div class="project-category text-white-100">Category</div>
+                          <div class="project-name text-dark fw-bold">SKY SHOTS</div>
+                      </div>
+                  </a>
+              </div>
+              <div class="col-lg-4 col-sm-6">
+                  <a class="portfolio-box" href="" >
+                   <%= image_tag 'portfolio/thumbnails/15.jpg', alt: '...', class:'img-fluid' %>
+
+                      <div class="portfolio-box-caption">
+                          <div class="project-category text-white-100">Category</div>
+                          <div class="project-name text-dark fw-bold">FLOWER POTS</div>
+                      </div>
+                  </a>
+              </div>
+              <div class="col-lg-4 col-sm-6">
+                  <a class="portfolio-box" href="" >
+                  <%= image_tag 'portfolio/thumbnails/16.jpg', alt: '...', class:'img-fluid' %>
+                      <div class="portfolio-box-caption p-3">
+                          <div class="project-category text-white-100">Category</div>
+                          <div class="project-name text-dark fw-bold">BOMBS</div>
+                      </div>
+                  </a>
+              </div>
+          </div>
+      </div>
+  </div>
+
+
+<%# Crackers Animation %>
+<div>
+<div class="firework"></div>
+<div class="firework"></div>
+<div class="firework"></div>
+</div>

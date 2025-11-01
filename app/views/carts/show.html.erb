@@ -1,0 +1,88 @@
+<h1 class="text-center mt-5 fw-bold text-uppercase custom-color-blue">
+	CART 
+</h1>
+
+<div class="text-center fw-bold d-flex justify-content-center">
+  <%= link_to "< < Back", categories_path, class:'link-secondary' %>
+</div>
+
+<div class="container">
+<% if @cart.product_details.any? %>
+  <table class="table table-hover table-secondary border-light">
+    <thead>
+      <tr>
+        <th>image</th>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Price</th>
+        <th>Total</th>
+        <th>update</th>
+        <th>Stock</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+  	  <p class="d-flex justify-content-end">
+        <button class='btn btn-danger' data-bs-toggle="modal" data-bs-target="#clearcartModal">
+        clear cart
+        </button>
+        <%= render "carts/delete" %>
+			</p>
+      <% @cart.product_details.each do |item| %>
+        <tr>
+        	<td style="width: 150px;">
+          <% product = Product.find(item['product_id']) %>
+        	<% if product.image.attached? %>
+          	<%= image_tag product.image, class:'w-75', data: { bs_toggle: "modal", bs_target: "#viewModal-#{product.id}" } %>
+          <% else %>
+          	<%= image_tag "default-image.jpg", class:'w-75', data: { bs_toggle: "modal", bs_target: "#viewModal-#{product.id}" }  %>
+          <% end %>
+					</td>
+          <td><%= product.name %></td>
+          <td><%= item['quantity'] %></td>
+          <td><%= product.price %></td>
+          <td><%= product.price * item['quantity'] %></td>
+          <td>
+            <%= form_with url: update_quantity_path, method: :patch, local: true, class:'' do |f| %>
+              <%= f.number_field :quantity, value: item['quantity'], class:''%>
+              <%= hidden_field_tag :product_id, item['product_id'] %>
+              <%= f.submit 'Update', class:'btn btn-warning' %>
+            <% end %>
+          </td>
+          <td><%= product.stock %></td>
+          <td>
+            <%= link_to remove_cart_product_path(product_id: item['product_id']), method: :delete do %>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-x-lg text-danger" viewBox="0 0 16 16">
+                <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/>
+              </svg>
+            <% end %>
+          </td>
+        </tr>
+        <%= render "products/show", product: product %>
+      <% end %>
+    </tbody>
+  </table>
+
+  <div class=" d-flex justify-content-center mt-5">
+  	<ul class="text-center">
+	  	<ol class="fw-bold fs-3 ">Over all Total : <%= @total_price %> </ol>
+			<ol class="fw-bold fs-3 text-danger">Discount : <%= @discount %>%</ol>
+			<ol class="fw-bold fs-3 custom-color-blue">Final Total : <%= @final_price %> </ol>
+			<%= link_to 'Place Order', place_order_view_path, class: 'btn btn-warning fw-bold fs-5 w-100 mt-2' %>
+		</ul>
+	</div>
+
+<% else %>
+  <div class="py-5 h-100">
+    <div class="row d-flex justify-content-center align-items-center h-100 ">
+      <div class="col-12 col-md-8 col-lg-6 col-xl-7">
+        <div class="text-dark text-center mt-5">
+          <%= image_tag "empty_cart.jpg", class: "w-50" %>
+          <h1 class="text-secondary">Cart is empty</h1>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>
+
+</div>

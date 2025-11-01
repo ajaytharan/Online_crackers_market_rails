@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Online Crackers Market" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+    <%= javascript_include_tag 'manifest', 'data-turbolinks-track' => true %>
+
+    <!-- DataTables CSS CDN -->
+    <link rel="stylesheet" href="//cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css">
+
+    <link href="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.1.2/dist/css/coreui.min.css" rel="stylesheet" integrity="sha384-lBISJVJ49zh34fnUuAaSAyuYzQ2ioGvhm4As4Z1JFde0kVpaC1FFWD3f9adpZrdD" crossorigin="anonymous">
+  </head>
+
+  <body>
+    <%# Flash Message %>
+    <div class="modal fade" id="flashMessageModal" tabindex="-1" aria-labelledby="flashMessageModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="flashMessageModalLabel">Notification</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
+          <div class="modal-body" id="flashMessageContent">
+            <%= notice %>
+            <%= alert %>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-warning" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <%# navbar %>
+    <div class="container-flouid">
+      <nav class="navbar navbar-expand-lg bg-warning">
+        <div class="container">
+          <a class="navbar-brand" href="/admin/dashboard">
+            <h3 class="text-shadow">Sony Crackers</h3>
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarTogglerDemo02">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            </ul>
+
+            <ul class="navbar-nav pt-2">
+
+              <li class="nav-item me-2">
+                <% if user_signed_in? %>
+                  <% if current_user.user? %>
+                    <%= link_to "Sign Out", destroy_user_session_path, method: :delete, class:"btn custom-btn fw-bold mr-2" %>
+                    <%= link_to "Edit Profile", edit_user_registration_path, class:"btn custom-btn fw-bold mr-2" %>
+
+                  <% elsif current_user.admin? %>
+                    <li class="nav-item dropdown border border-dark rounded-2 ">
+                      <a class="nav-link dropdown-toggle btn custom-btn fw-bold mr-2" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Admin
+                      </a>
+                      <ul class="dropdown-menu">
+                          <%= link_to "Dashboard", admin_dashboard_path, class:"dropdown-item btn custom-btn fw-bold mr-2" %>
+                          <%= link_to "Sign Out", destroy_user_session_path, method: :delete, class:"dropdown-item btn custom-btn fw-bold mr-2" %>
+                          <%= link_to "Edit Profile", edit_user_registration_path, class:"dropdown-item btn custom-btn fw-bold mr-2" %>
+                      </ul>
+                    </li>
+                  <% end %>
+
+                <% elsif !user_signed_in?  %>
+                  <%= link_to "Sign in", new_user_login_path, class:"btn custom-btn fw-bold mr-2" %>
+                  <%= link_to "Sign up", new_user_signup_path, class:"btn custom-btn fw-bold mr-2" %>
+
+                  <li class="nav-item dropdown ">
+                    <a class="nav-link dropdown-toggle border border-dark rounded-2 btn custom-btn fw-bold mr-2" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                      Admin
+                    </a>
+                    <ul class="dropdown-menu">
+                        <%= link_to "Sign in", new_admin_login_path, class:"dropdown-item btn custom-btn fw-bold mr-2" %>
+                        <%= link_to "Sign up", new_admin_signup_path, class:"dropdown-item btn custom-btn fw-bold mr-2" %>
+                    </ul>
+                  </li>
+                <% end %>
+              </li>
+
+            </ul>
+
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <!-- sidebar -->
+    <div class="container-fluid">
+      <div class="row flex-nowrap">
+        <div class="col-auto col-md-3 col-xl-2 px-sm-2 px-0"
+         style="background: rgb(2,0,36); background: linear-gradient(297deg, rgba(2,0,36,1) 0%, rgba(9,9,121,1) 35%, rgba(0,112,135,1) 100%);">
+
+          <div class="d-flex flex-column align-items-center align-items-sm-start px-3 pt-2 text-white min-vh-100">
+            <a href="/admins/edit" class="d-flex align-items-center pb-3 mt-3 mb-md-0 me-md-auto text-white text-decoration-none">
+              <span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-person-circle" viewBox="0 0 16 16">
+                  <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/>
+                  <path fill-rule="evenodd" d="M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8m8-7a7 7 0 0 0-5.468 11.37C3.242 11.226 4.805 10 8 10s4.757 1.225 5.468 2.37A7 7 0 0 0 8 1"/>
+                </svg>
+                </span>
+                <span class="fs-5 fw-bold d-none ms-3 d-sm-inline"><%= current_user.email %></span>
+            </a>
+
+            <hr class="text-white w-100">
+
+            <ul class="nav nav-pills flex-column mb-sm-auto mt-5 mb-0 align-items-center align-items-sm-start" id="menu">
+              <li class="nav-item mb-4">
+                <%# <a href="#" class="nav-link align-middle px-0">
+                  <span class="ms-1 d-none d-sm-inline text-light fs-4 fw-bold">Home</span>
+                </a> %>
+                <%= link_to 'Home', admin_dashboard_path, class:'nav-link ms-1 d-none d-sm-inline text-light fs-4 fw-bold align-middle px-0' %>
+              </li>
+              
+               <li class="nav-item mb-4">
+                <%= link_to 'Category', admin_categories_path, class:'nav-link ms-1 d-none d-sm-inline text-light fs-4 fw-bold align-middle px-0' %>
+              </li>
+
+              <li class="nav-item mb-4">
+                <%= link_to 'Discount', admin_discount_path, class:'nav-link ms-1 d-none d-sm-inline text-light fs-4 fw-bold align-middle px-0' %>
+              </li>
+
+              <li class="mb-4">
+                <a href="#submenu2" data-bs-toggle="collapse" class="nav-link px-0 align-middle ">
+                  <span class="ms-1 d-none d-sm-inline text-light fs-4 fw-bold">Orders </span>
+                  <span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-caret-down-fill text-light ms-3" viewBox="0 0 16 16">
+                      <path d="M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z"/>
+                    </svg>
+                  </span>
+                </a>
+                <ul class="collapse nav flex-column ms-1" id="submenu2" data-bs-parent="#menu">
+                  <li class="w-100 ms-3">
+                      <%# <a href="#" class="nav-link px-0"> <span class="d-none d-sm-inline text-light fs-4 fw-bold">Received Orders</span> </a> %>
+                      <%= link_to 'Received Orders', admin_orders_path, class: 'nav-link px-0 d-none d-sm-inline text-light fs-4 fw-bold' %>
+                  </li>
+                  <li class="ms-3">
+                      <%= link_to 'Delivered Orders', admin_delivered_orders_path, class: 'nav-link px-0 d-none d-sm-inline text-light fs-4 fw-bold' %>
+                  </li>
+                </ul>
+              </li>
+             
+              <li class="nav-item mb-4">
+                <%= link_to 'Contacts', admin_contacts_path, class: 'nav-link px-0 d-none d-sm-inline text-light fs-4 fw-bold' %>
+              </li>
+
+              <li class="nav-item mb-4">
+                <%= link_to 'Customers', admin_customers_path, class: 'nav-link px-0 d-none d-sm-inline text-light fs-4 fw-bold' %>
+              </li>
+            </ul>
+            <hr>
+              
+          </div>
+        </div>
+
+        <div class="col py-3">
+          <%= yield %>
+        </div>
+        
+      </div>
+    </div>
+
+    <script type="text/javascript">
+      document.addEventListener("DOMContentLoaded", function() {
+        var notice = "<%= notice %>";
+        var alert = "<%= alert %>";
+
+        if (notice || alert) {
+          var flashMessageContent = document.getElementById('flashMessageContent');
+
+          if (notice) {
+            flashMessageContent.innerHTML = '<div class="text-success">' + notice + '</div>';
+          } else if (alert) {
+            flashMessageContent.innerHTML = '<div class="text-danger fw-bold">' + alert + '</div>';
+          }
+          var flashMessageModal = new bootstrap.Modal(document.getElementById('flashMessageModal'));
+          flashMessageModal.show();
+        }
+      });
+
+    </script>
+
+ <!-- DataTables JS CDN -->
+    <script src="//cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+
+    <script>
+      let table = new DataTable('#datatable');
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.1.2/dist/js/coreui.bundle.min.js" integrity="sha384-yoEOGIfJg9mO8eOS9dgSYBXwb2hCCE+AMiJYavhAofzm8AoyVE241kjON695K1v5" crossorigin="anonymous"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@coreui/coreui@5.1.2/dist/js/coreui.min.js" integrity="sha384-kiD3MgQ2eSqSjSfkoKS7/ipCvMvkfmpWHk3WRppeqnYxCVF0wQ+7gHzkXfJyvHbQ" crossorigin="anonymous"></script>
+  </body>
+</html>

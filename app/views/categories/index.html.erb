@@ -1,0 +1,50 @@
+<%= stylesheet_link_tag 'category_index', media: 'all' %>
+
+<h1 class="text-center my-5 fw-bold" style="color:#003466">CATEGORIES</h1>
+
+<% unless @categories.empty? %>
+
+	<div class="row row-cols-1 row-cols-md-4 g-0 mx-5 my-5">
+
+		<% @categories.each do |category| %>
+		  <div class="col">
+		    <div class="category-box card border border-warning rounded-4 shadow my-3">
+		      <div class="card-body py-5">
+		      	<%= link_to category_products_path(category), style:"text-decoration:none;" do %>
+			        <% if category.image.attached? %>
+				        <p class="text-center">
+				          <%= image_tag category.image, size: "100x100" %>
+				        </p>
+				      <% else %>
+				        <p class="text-center">
+				          <%= image_tag 'img_sony.png', size: "100x100" %>
+				        </p>
+				      <% end %>
+			        <h3 class="card-title text-center fw-semibold custom-color-blue text-uppercase" >
+								<%= category.name %>
+		        	</h3>
+			      <% end %>
+
+		      </div>
+		    </div>
+		  </div>
+		<% end %>
+	</div>
+
+
+
+<% else %>
+	
+	<div class="container py-5 h-100">
+      <div class="row d-flex justify-content-center align-items-center h-100 ">
+        <div class="col-12 col-md-8 col-lg-6 col-xl-7">
+              <div class="text-dark text-center mt-5">
+                <%= image_tag "55024593_9264822.jpg", class: "w-50" %>
+                <h1 class="text-secondary">Category not found</h1>
+              </div>
+
+        </div>
+      </div>
+    </div>
+<% end %>
+

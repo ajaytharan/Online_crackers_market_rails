@@ -1,0 +1,98 @@
+<%= stylesheet_link_tag 'product_index', media: 'all' %>
+
+<h1 class="text-center mt-5 fw-bold text-uppercase" style="color:#003466">
+	PRODUCTS IN 
+	<span style="color:#ffc107"><%= @category.name %></span>
+</h1>
+
+<div class="text-center fw-bold d-flex justify-content-center">
+	<a class=" link-secondary" href="/categories">< < Back</a>
+</div>
+
+<% unless @category.products.empty? %>
+
+<%# Sorting %>
+<%= form_with url: category_products_path, method: :get, local: true do %>
+ <div class="ms-5 row col-2 ">
+      <select name="sort" onchange="this.form.submit()"  class="form-select btn quick-order fs-5 fw-bold" id="floatingSelectGrid" >
+   			<option value="">Sort By All</option>
+		   	<option value= 0 <%= 'selected' if params[:sort] == 0 %>>Price: Low to High</option>
+		    <option value= 1 <%= 'selected' if params[:sort] == 1 %>>Price: High to Low</option>
+		    <option value= 2 <%= 'selected' if params[:sort] == 2 %>>Available</option>
+      </select>
+  </div>
+<% end %>
+
+	<div class="row row-cols-1 row-cols-md-3 g-4 mx-5 my-5">
+
+		<% for product in @products %>
+		  <div class="col">
+		    <div class="card border border-warning rounded-4 h-100 shadow-lg">
+
+		    	<%# image %>
+		    	<% if product.image.attached? %>
+		  	    <%= image_tag product.image, size:'370x300', class: 'rounded-4 mb-3', data: { bs_toggle: "modal", bs_target: "#viewModal-#{product.id}" }  %>
+		      <% else %>
+		      	<%= image_tag "default-image.jpg", class:"rounded-4 mb-3 h-75", data: { bs_toggle: "modal", bs_target: "#viewModal-#{product.id}" }  %>
+		      <% end %>
+
+		      <div class="card-body">
+
+		        <h5 class="card-title text-center fw-bold fs-3 custom-color-blue"><%= product.name %></h5>
+		        <p class="card-text text-center fw-bold fs-4 text-danger">Rs.<%= product.price %></p>
+
+		        <% if product.stock < 20 && product.stock > 0 %>
+		        	<p class="card-text text-center text-danger">Only <%= product.stock %> left</p>
+		        <% elsif product.stock <= 0 %>
+		        	<p class=" text-center text-danger">Out of stock</p>
+		        <% end %>
+    				<%# cart_item = @cart.cart_items.find_by(product_id: product.id) if @cart %>
+
+						<!-- Add to Cart Form with Quantity Field -->
+					<%= form_with url: add_product_path(product_id: product.id), method: :post, local: true do |form| %>
+						<div class="d-flex mx-3 justify-content-center">
+					  	<%= form.submit "Add to Cart", class: "btn btn-danger w-50 text-center mx-2", disabled:product.stock <= 0 %>
+
+						  <div class="form-group">
+						    <%#= form.label :quantity, "Quantity" %>
+						    <%= form.number_field :quantity, value: 1, min: 1, class: "form-control w-50", style: "background-color: Gainsboro" %>
+						  </div>
+					  </div>
+					<% end %>
+
+		      </div>
+		    </div>
+		  </div>
+      <%= render "show", product: product %>
+		<% end %>
+	</div>
+
+
+
+<% else %>
+	
+	<div class="container py-5 h-100">
+    <div class="row d-flex justify-content-center align-items-center h-100 ">
+      <div class="col-12 col-md-8 col-lg-6 col-xl-7">
+            <div class="text-dark text-center mt-5">
+              <%= image_tag "55024593_9264822.jpg", class: "w-50" %>
+              <h1 class="text-secondary">Product not found</h1>
+            </div>
+      </div>
+    </div>
+</div>
+<% end %>
+
+<%# 
+
+<script>
+  document.addEventListener("turbolinks:load", function() {
+    const form = document.getElementById("add-to-cart-form");
+    const button = document.getElementById("add-to-cart-btn");
+
+    form.addEventListener("submit", function() {
+      button.disabled = true;
+      button.value = "Adding..."; // Optional: Change the button text
+    });
+  });
+</script> %>

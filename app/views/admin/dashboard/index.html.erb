@@ -1,0 +1,29 @@
+<h1 class="text-center my-3 fw-bold text-uppercase" style="color:#003466">
+	home 
+</h1>         
+
+<div>
+	<h1 class=" my-5 mx-5 fw-bold">
+		Welcome to the <span class="text-warning">Admin</span>  panel, 
+	</h1> 
+</div>
+
+<div class="container py-5 h-50">
+	<div class="row d-flex justify-content-start align-items-start h-100 ">
+
+	  <div class="col-12 col-md-8 col-lg-6 col-xl-4">
+      <div class="border border-warning p-2 bg-warning rounded-4 ">
+      	<h3 class="text-center custom-color-blue fw-bold">New Received Orders </h3>
+				<h1 class="text-center fw-bold"><%= @total_recevied_orders.to_s.rjust(2, '0') %></h1>
+			</div>
+	  </div>
+
+	  <div class="col-12 col-md-8 col-lg-6 col-xl-4">
+      <div class="border border-warning p-2 bg-warning rounded-4 ">
+      	<h3 class="text-center custom-color-blue fw-bold">Total Delivered Orders </h3>
+				<h1 class="text-center fw-bold"><%= @total_Delivered_orders.to_s.rjust(2, '0') %></h1>
+	  	</div>
+		</div>
+		
+	</div>
+</div>

@@ -1,0 +1,42 @@
+
+
+<div class="modal fade modal-md" id="editProductModal-<%= product.id %>" tabindex="-1" aria-labelledby="editProductModalLabel-<%= product.id %>" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-warning">
+        <h5 class="modal-title" id="viewModalLabel-<%= product.id %>">Edit product</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+				<%= form_with(model: product, url: admin_category_product_path(@category, product), method: :patch, local: true) do |form| %>
+				  <div class="mb-3">
+				    <%= form.label :name, class: 'fw-bold' %>
+				    <%= form.text_field :name, class: 'form-control', required: true  %>
+				  </div>
+
+				  <div class="mb-3">
+				    <%= form.label :price, class: 'fw-bold' %>
+				    <%= form.text_field :price, class: 'form-control', required: true  %>
+				  </div>
+
+				  <div class="mb-3">
+				    <%= form.label :stock, class: 'fw-bold' %>
+				    <%= form.text_field :stock, class: 'form-control', required: true  %>
+				  </div>
+
+ 					<div class="mb-3">
+				    <%= form.label :image, class: 'fw-bold' %>
+				    <%= form.file_field :image, class: 'form-control' %>
+				  </div>
+
+				  <div class="mb-3">
+				    <%= form.submit 'Update', class: 'btn btn-warning' %>
+				  </div>
+				<% end %> 
+
+	     	<div class="modal-footer">
+        	<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      	</div>
+    </div>
+  </div>
+</div>

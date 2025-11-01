@@ -1,0 +1,47 @@
+<%= form_with(model: category, local: true) do |form| %>
+
+  <!-- any? -->
+  <% if category.errors.any?  %>
+    <div id="error_explanation">
+      <h2><%= pluralize(category.errors.count, "error") %> prohibited this category from being saved:</h2>
+
+      <ul>
+        <% category.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= form.label :name %>
+    <%= form.text_field :name %>
+
+    <%# Check if the name field is blank %>
+    <% if form.object.name.blank? %>
+      <p style="color: red;">The name field is blank!</p>
+    <% end %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit %>
+  </div>
+<% end %>
+
+<%= form_with url: create_and_update_category_path(type:1, token: params[:id]), method: :post, id: 'submit_form' do |form| %>
+  <div id = "modal", class='modal-body'>
+    <%= form.label :student_name, 'Student Name', class: "control-label required"%>
+    <%= form.text_field :student_name, id: 'student_name',  class: 'form-control', placeholder: 'Student Name', value: @student_detail&.student_name, readonly: @readonly%>
+    <%= form.hidden_field :user_id, value: @user&.id%>
+  </div>
+  <div class='modal-footer'>
+    <%= form.submit 'Save', onclick: 'submit()', type: :button, class:'btn btn-primary'%>
+    <%= form.button 'Cancel', type: :button, class:'btn btn-primary waves-effect waves-light', title: 'Cancel', onclick: 'HideThirdDialog()'%>
+  </div>
+<%end%>
+
+<script type="text/javascript">
+  function submit(){
+    $('#submit_form').submit()
+  }
+</script>

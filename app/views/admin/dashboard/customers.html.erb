@@ -1,0 +1,56 @@
+
+<h1 class="text-center my-5 fw-bold text-uppercase" style="color:#003466">registered CUSTOMERS</h1>
+
+<% unless @customers.empty? %>
+
+  <div class="container">
+    <table class="table table-hover table-secondary border-light" id="datatable">
+      <thead>
+        <tr>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Registered Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      
+      <tbody>
+        <% @customers.each do |customer| %>
+              <tr>
+
+                <td class="p-2"><%= customer.email %></td>
+                <td class="p-2"><%= customer.role %></td>
+                <td class="p-2"><%= customer.created_at.strftime("%B %d %Y, %l:%M%P") %></td>
+
+                <td>
+                    <span class="mx-3" data-bs-toggle="modal" data-bs-target="#viewCustomerModal-<%= customer.id %>" title="View">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor" class="bi bi-eye-fill" viewBox="0 0 16 16">
+                        <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"/>
+                        <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"/>
+                      </svg>
+                    </span>
+                </td>
+
+              </tr>
+
+              <%= render 'admin/dashboard/show_customers', customer: customer %>
+
+        <% end %>
+      </tbody>
+    </table>
+
+
+<% else %>
+  
+  <div class="container py-5 h-50">
+      <div class="row d-flex justify-content-center align-items-center h-100 ">
+        <div class="col-12 col-md-8 col-lg-6 col-xl-7">
+              <div class="text-dark text-center mt-5">
+                <%= image_tag "55024593_9264822.jpg", class: "w-50" %>
+                <h1 class="text-secondary">Customer not found</h1>
+              </div>
+        </div>
+      </div>
+    </div>
+<% end %>
+
